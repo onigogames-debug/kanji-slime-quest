@@ -1,0 +1,111 @@
+.world-map-container {
+  padding: var(--space-4);
+  margin: 0 auto;
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-section {
+  text-align: center;
+  padding: var(--space-4) 0 var(--space-8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-mascot {
+  margin-bottom: var(--space-4);
+  filter: drop-shadow(0 10px 15px rgba(0,0,0,0.4));
+}
+
+.stylish-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: var(--space-4);
+  position: relative;
+}
+
+.title-kanji {
+  font-family: var(--font-kanji);
+  font-size: 3.8rem;
+  font-weight: 800;
+  line-height: 1.1;
+  background: linear-gradient(180deg, #fef08a 0%, #eab308 30%, #a16207 70%, #fef08a 100%);
+  -webkit-background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0px 4px 2px rgba(0,0,0,0.8));
+  letter-spacing: 0.05em;
+  position: relative;
+  z-index: 2;
+}
+
+.title-slime {
+  font-family: var(--font-ui);
+  font-size: 1.4rem;
+  font-weight: 900;
+  margin-top: -0.5rem;
+  padding: 0 1rem;
+  background: linear-gradient(135deg, #7dd3fc, #0284c7);
+  -webkit-background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 2px #0f172a) drop-shadow(0 0 5px rgba(56, 189, 248, 0.5));
+  letter-spacing: 0.1em;
+  transform: rotate(-2deg);
+  z-index: 3;
+}
+
+.stages-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-bottom: var(--space-8);
+}
+
+.stage-card {
+  padding: var(--space-4) var(--space-6);
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+  background: rgba(30, 41, 59, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.stage-card:hover:not(.locked) {
+  transform: translateX(5px);
+  box-shadow: -5px 5px 20px rgba(0, 0, 0, 0.2), 0 0 15px var(--slime-glow);
+  border-color: var(--slime-primary);
+}
+
+.stage-card.locked {
+  opacity: 0.5;
+  filter: grayscale(80%);
+  pointer-events: none;
+}
+
+.stage-card.locked .btn {
+  background: var(--bg-tertiary);
+  color: var(--text-muted);
+  box-shadow: none;
+}
+
+.stage-info h2 {
+  font-size: 1.3rem;
+  margin-bottom: var(--space-1);
+  color: var(--text-primary);
+}
+
+.stage-info p {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.compact-btn {
+  padding: var(--space-2) var(--space-4);
+  font-size: 0.9rem;
+  border-radius: var(--radius-lg);
+}
